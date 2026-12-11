@@ -1,22 +1,18 @@
-# Mail advertising prototype
+# Mail · Android Web advertising prototype
 
-Static interactive prototype with fictional mail data and a dismissible targeted mascot advertisement. Open `index.html` or serve this directory with a static HTTP server.
+Interactive mobile-browser prototype, separate from the [Android application](https://afinarus.github.io/vk-advertising-android-app/). Uses the same presentation layout as the app demo: scenario panel, Before/Proposed comparison and a mobile viewport. The mail interface retains the original saved Mail stylesheet unchanged. Browser chrome identifies the web experience.
 
-The original Mail styles in `assets/mail-original.css` were extracted from the supplied saved mobile page. `prototype.css` adds only prototype geometry, visibility and interaction hooks. Native Mail/VKUI classes supply the UI appearance. The cat is an illustrative advertising creative.
+Serve this directory over HTTP. GitHub Pages serves the root of `master`. No build, external assets, analytics, backend or account connection is required. `index.html` holds presentation controls; `mail.html` embeds the original mobile web interface. Communication accepts only same-origin messages from the known frame/parent.
 
-No real messages, account state, cookies, saved application scripts or tracking integrations are included. All data remains in the current browser tab. The offer button records a simulated conversion and does not make a purchase.
+## Proposed scenarios
 
-GitHub Pages uses the repository root on the `master` branch.
+1. A targeted, dismissible mascot with a tap-to-open offer sheet. A mock segment controls eligibility. It stays above the bottom toolbar in a reserved area, hides during reading/search/composition and when another list ad is visible. Dismissal suppresses it until the demo is explicitly reset or the comparison changes.
+2. A new native insertion after the sixth message.
+3. Replace the entry overlay with a native insertion after the third message.
+4. Let the top billboard scroll with the message list instead of remaining pinned.
 
-## Mobile web hypothesis modes
+Scenarios 2 and 3 are distinct experiments. The combined view uses one insertion after message six and removes the entry overlay; it does not stack a second insertion after message three. The replacement variant can be explored on its own. Positions and frequency are conceptual demonstration parameters, not assertions about production configuration. The present-state view models the top billboard and entry overlay.
 
-Use the hypothesis selector and the Current / Proposed controls to compare:
+Share a specific scenario with `?scenario=mascot&variant=after`. Other scenarios: `all`, `infeed`, `overlay`, `unstick`. Variants: `before`, `after`.
 
-- A native ad after the sixth message.
-- A dismissible targeted mascot with an offer sheet. Targeting is simulated.
-- An entry overlay replaced by a native ad after the third message.
-- A sticky billboard replaced by a banner that scrolls with the inbox or search results.
-
-The combined proposed grid uses one native ad after the sixth message to replace the entry overlay, an unpinned billboard, and the mascot. It avoids adding both the third- and sixth-position replacements simultaneously. Individual test modes isolate each change. In the mascot-only mode the billboard is absent in both variants.
-
-Modes can be shared through `?scenario=all&variant=after`. Scenario values are `all`, `infeed`, `mascot`, `overlay`, and `unstick`. Variant values are `before` and `after`. Replaying resets only the relevant demo interaction. Closing an ad suppresses it until the scenario or variant is reset or the replay button is used.
+All messages, names and ads are fictional. Targeting uses a manual demonstration segment and never examines email contents. Composing a message and advertising CTAs are simulated and do not send mail, install software, make purchases or navigate to retailers. No confidential source documents, original screenshots, campaign identifiers, audience statistics or financial projections are included.

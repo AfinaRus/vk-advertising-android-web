@@ -1,0 +1,8 @@
+/* Browser frame and presentation layout match the Android App demo. */
+.web-phone{min-height:570px}
+.browser-bar{height:46px;flex:none;display:flex;align-items:center;gap:14px;padding:4px 14px 9px;background:white;color:#5f6874;font-size:19px}
+.browser-address{display:flex;align-items:center;gap:8px;background:#f0f3f7;border-radius:20px;flex:1;padding:8px 13px;font-size:13px;color:#434c59}
+.browser-tabs{font-size:11px;width:17px;height:17px;border:1.5px solid currentColor;border-radius:3px;display:grid;place-items:center}
+#mail-preview{display:block;width:100%;flex:1;min-height:0;border:0;background:white}
+.lab-actions button:disabled{opacity:.5}
+@media(max-width:650px){.web-phone{min-height:420px}.browser-bar{height:42px}}

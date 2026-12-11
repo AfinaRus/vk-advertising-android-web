@@ -27,6 +27,7 @@ const template = $('row-template').innerHTML;
 let route = 'inbox';
 let composePreviousRoute = 'inbox';
 let dismissed = false;
+let eligibleSegment = true;
 let sheetReturnFocus = null;
 let gestureY = null;
 let revealTimer;
@@ -87,9 +88,9 @@ function updateBillboard() {
 function updateScenarioDescription() {
   const proposed = variant === 'after';
   const descriptions = {
-    all: proposed ? 'Общая сетка: оверлей заменён одной вставкой после 6-го письма, билборд уходит при прокрутке, котик появляется слева снизу.' : 'Текущая сетка: входной оверлей и закреплённый верхний баннер. Закройте оверлей, чтобы просмотреть список.',
+    all: proposed ? 'Общая сетка: новая вставка после 6-го письма, билборд уходит при прокрутке, котик слева снизу — только при подходящей кампании. Замена оверлея после 3-го письма показана отдельным сценарием; две вставки не складываются.' : 'Текущая сетка: входной оверлей и закреплённый верхний баннер. Закройте оверлей, чтобы просмотреть список.',
     infeed: proposed ? 'Новый нативный баннер после 6-го письма. Прокрутите список или нажмите «К вставке».' : 'Сравнение без нативной вставки. Верхний баннер закреплён в обоих вариантах этого теста.',
-    mascot: proposed ? 'Котик слева снизу над навигацией. По нажатию раскрывается оффер; крестик закрывает персонажа. Показан сеанс без билборда.' : 'Тот же сеанс без персонажа и без билборда. Таргетинг в демо условный: предложение для владельца кошки.',
+    mascot: proposed ? 'Котик слева снизу над навигацией. По нажатию раскрывается оффер; крестик закрывает персонажа. Показан сеанс без билборда.' : 'Тот же сеанс без персонажа и без билборда. Таргетинг моделируется выбранным сегментом.',
     overlay: proposed ? 'Входной оверлей заменён нативным баннером после 3-го письма. Верхний билборд сохраняется.' : 'При входе оверлей перекрывает письма. Его можно закрыть сразу, затем посмотреть список.',
     unstick: proposed ? 'Билборд уходит вместе со списком. Проверьте прокрутку и поиск: верхняя часть выдачи освобождается.' : 'Билборд остаётся под шапкой при прокрутке списка и поисковой выдачи.',
   };
@@ -153,8 +154,10 @@ function hideMascot() {
 }
 
 function showMascot(force = false) {
-  if (!configuration().mascot || route !== 'inbox' || (!force && dismissed) || window.innerHeight < 600 || !$('ad-overlay').hidden || !$('entry-overlay').hidden || $('search-form').hidden === false) return;
+  if (!eligibleSegment || !configuration().mascot || route !== 'inbox' || (!force && dismissed) || window.innerHeight < 400 || !$('ad-overlay').hidden || !$('entry-overlay').hidden || $('search-form').hidden === false) return;
   if (!$('mascot-dock').hidden) return;
+  const viewport=root.getBoundingClientRect();
+  if ([...document.querySelectorAll('#billboard, #infeed-ad')].some(el=>!el.hidden && el.getBoundingClientRect().bottom>viewport.top+60 && el.getBoundingClientRect().top<viewport.bottom)) return;
   $('mascot-dock').hidden = false;
   document.body.style.setProperty('--demo-dock-height', '104px');
   track('mascot_impression');
@@ -363,3 +366,21 @@ new ResizeObserver(measureLayout).observe($('scenario-panel'));
 new ResizeObserver(measureLayout).observe(document.querySelector('.webview-mobile-header'));
 measureLayout();
 applyScenario();
+
+// The parent controls only generic demo states. No account data or network requests.
+function sendDemoState(){parent.postMessage({type:'mail-state',scenario,variant,description:$('scenario-description').textContent},location.origin);}
+window.addEventListener('message',event=>{
+ if(event.source!==parent || event.origin!==location.origin || event.data?.type!=='mail-command')return;
+ const {action,value}=event.data;
+ if(action==='scenario' && scenarioNames.has(value)){scenario=value;applyScenario();}
+ if(action==='variant' && ['before','after'].includes(value)){variant=value;applyScenario();}
+ if(action==='segment'){eligibleSegment=value==='pets';if(!eligibleSegment){clearTimeout(revealTimer);hideMascot();}else scheduleMascot();}
+ if(action==='replay'){
+  if(configuration().mascot && eligibleSegment && configuration().billboard)root.scrollTop=root.scrollHeight;
+  $('replay').click();
+ }
+ if(action==='entry'){if(configuration().entry)openEntry();}
+ if(action==='reset'){eligibleSegment=true;applyScenario();}
+ sendDemoState();
+});
+sendDemoState();

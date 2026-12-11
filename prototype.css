@@ -75,3 +75,13 @@ body { margin: 0; }
 #entry-card .vkuiGroup { padding: 24px; }
 #entry-close { position: absolute; right: 8px; top: 8px; min-width: 44px; min-height: 44px; }
 #entry-title { padding-right: 32px; }
+
+/* Embedded browser viewport: retain original Mail styles and controls. */
+#scenario-panel,#demo-controls{display:none!important}
+#demo-root{height:calc(100dvh - 56px - var(--demo-dock-height,0px));max-width:none}
+#footer{max-width:none}
+#mascot-dock{left:16px}
+#ad-sheet,#entry-card{max-width:none}
+#ad-sheet{max-height:calc(100dvh - 36px)}
+#entry-card{bottom:0;max-height:calc(100dvh - 36px)}
+#ad-sheet .vkuiGroup{padding:24px}
