@@ -14,7 +14,8 @@ body { margin: 0; }
 .webview-mobile-header { position: sticky; top: 0; z-index: 2; }
 #demo-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-inline: 16px; }
 #demo-controls > .vkuiButton { flex-shrink: 0; }
-#mail-list .js-letter-list-item { cursor: pointer; }
+#mail-list { --mail-row-height: 100px; }
+#mail-list .js-letter-list-item { height: var(--mail-row-height); cursor: pointer; }
 #mail-list .lonqTIR { flex: 1; min-width: 0; }
 #mail-list .lonqTIQ { display: flex; align-items: center; justify-content: center; }
 #mail-list .lonqTI6, #mail-list .lonqT0r { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -70,6 +71,52 @@ body { margin: 0; }
 .infeed-ad { margin: 8px 16px; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; position: relative; }
 .infeed-ad .ad-copy { padding-right: 40px; }
 .infeed-ad .close-infeed { position: absolute; right: 4px; top: 4px; min-width: 44px; min-height: 44px; }
+.infeed-ad-compact {
+  height: calc(var(--mail-row-height) - 8px);
+  margin: 4px 12px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 0;
+  border: 1px solid #bfd6fc;
+  border-radius: 12px;
+  background: #edf4ff;
+}
+.infeed-ad-compact .open-infeed {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 0 0 0 8px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.infeed-ad-compact button:focus-visible { outline: 2px solid #0963cc; outline-offset: -3px; }
+.infeed-icon {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  border-radius: 12px;
+  background: #cfe3ff;
+  color: #155eb2;
+}
+.infeed-ad-compact .ad-copy { display: grid; gap: 2px; min-width: 0; padding: 0; }
+.infeed-ad-compact .ad-copy > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.infeed-label { color: #155eb2; font-size: 11px; font-weight: 600; line-height: 14px; }
+.infeed-ad-compact strong { font-size: 15px; line-height: 20px; }
+.infeed-snippet { color: #52647a; font-size: 13px; line-height: 17px; }
+.infeed-ad-compact .close-infeed {
+  position: static;
+  align-self: start;
+  color: #52647a;
+  font-size: 20px;
+  cursor: pointer;
+}
 #entry-overlay { position: fixed; inset: 0; z-index: 12; }
 #entry-card { position: absolute; inset: auto 0 56px; height: auto; min-height: 260px; max-width: 640px; max-height: calc(100dvh - 100px); margin-inline: auto; overflow-y: auto; }
 #entry-card .vkuiGroup { padding: 24px; }

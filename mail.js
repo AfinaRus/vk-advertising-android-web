@@ -62,6 +62,23 @@ function configuration() {
 }
 
 function infeedMarkup(position) {
+  if (position === 6) {
+    return `<section id="infeed-ad" class="infeed-ad infeed-ad-compact" aria-label="Нативная реклама после 6-го письма">
+      <button class="open-infeed" type="button" aria-description="Подробнее о предложении">
+        <span class="infeed-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M12 6.5C9.4 4.8 6.5 4.5 3.5 5.5V18c3-1 5.9-.7 8.5 1 2.6-1.7 5.5-2 8.5-1V5.5c-3-1-5.9-.7-8.5 1Zm0 0V19"/>
+          </svg>
+        </span>
+        <span class="ad-copy">
+          <span class="infeed-label">Реклама · демо</span>
+          <strong>Найдите идею для выходных</strong>
+          <span class="infeed-snippet">Встроенное предложение в списке писем</span>
+        </span>
+      </button>
+      <button class="close-infeed vkuiIconButton" type="button" aria-label="Закрыть нативную рекламу">×</button>
+    </section>`;
+  }
   return `<section id="infeed-ad" class="infeed-ad vkuiCard vkuiCard--mode-outline" aria-label="Нативная реклама после ${position}-го письма"><span class="vkuiTypography vkuiCaption vkuiCaption--level-1">Реклама · демо</span><button class="close-infeed vkuiIconButton" type="button" aria-label="Закрыть нативную рекламу">×</button><strong class="ad-copy vkuiTypography vkuiHeadline">Найдите идею для выходных</strong><p class="vkuiTypography vkuiFootnote">Встроенное предложение в списке писем</p><button class="open-infeed vkuiButton vkuiButton--mode-secondary vkuiButton--appearance-accent vkuiButton--size-l" type="button"><span class="vkuiButton__in"><span class="vkuiButton__content">Подробнее</span></span></button></section>`;
 }
 
@@ -89,7 +106,7 @@ function updateScenarioDescription() {
   const proposed = variant === 'after';
   const descriptions = {
     all: proposed ? 'Общая сетка: новая вставка после 6-го письма, билборд уходит при прокрутке, котик слева снизу — только при подходящей кампании. Замена оверлея после 3-го письма показана отдельным сценарием; две вставки не складываются.' : 'Текущая сетка: входной оверлей и закреплённый верхний баннер. Закройте оверлей, чтобы просмотреть список.',
-    infeed: proposed ? 'Новый нативный баннер после 6-го письма. Прокрутите список или нажмите «К вставке».' : 'Сравнение без нативной вставки. Верхний баннер закреплён в обоих вариантах этого теста.',
+    infeed: proposed ? 'Компактная нативная вставка после 6-го письма. Прокрутите список или нажмите «К вставке».' : 'Сравнение без нативной вставки. Верхний баннер закреплён в обоих вариантах этого теста.',
     mascot: proposed ? 'Котик слева снизу над навигацией. По нажатию раскрывается оффер; крестик закрывает персонажа. Показан сеанс без билборда.' : 'Тот же сеанс без персонажа и без билборда. Таргетинг моделируется выбранным сегментом.',
     overlay: proposed ? 'Входной оверлей заменён нативным баннером после 3-го письма. Верхний билборд сохраняется.' : 'При входе оверлей перекрывает письма. Его можно закрыть сразу, затем посмотреть список.',
     unstick: proposed ? 'Билборд уходит вместе со списком. Проверьте прокрутку и поиск: верхняя часть выдачи освобождается.' : 'Билборд остаётся под шапкой при прокрутке списка и поисковой выдачи.',
